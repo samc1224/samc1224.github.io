@@ -2,121 +2,193 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-  <title>Single Page Layout</title>
-  <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Raleway:700,400">
-  <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Page Layout Examples</title>
+  <meta name="description" content="HTML5 + CSS3 網頁版面設計範例：標準版面、格狀版面、單頁式版面">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 62.5%; }
+    body {
+      margin: 0;
+      background: #151515;
+      color: #eee;
+      font-family: "Segoe UI", "Helvetica Neue", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 1.6rem;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+
+    .header {
+      padding: 100px 24px 60px;
+      text-align: center;
+    }
+    .header-sub {
+      margin: 0 0 16px;
+      color: #afa58d;
+      letter-spacing: 3px;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+    }
+    .header-title {
+      margin: 0 0 20px;
+      letter-spacing: 2px;
+      font-size: clamp(3.2rem, 6vw, 5.6rem);
+      line-height: 1.2;
+    }
+    .header-desc {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #999;
+    }
+
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #1f1e1d;
+      text-decoration: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-6px);
+      border-color: #afa58d;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      outline: none;
+    }
+    .card-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #2a2928;
+    }
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 24px;
+    }
+    .card-num {
+      color: #D29E04;
+      letter-spacing: 2px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .card-title {
+      margin: 6px 0 12px;
+      font-size: 2.2rem;
+    }
+    .card-text {
+      flex: 1;
+      margin: 0 0 16px;
+      color: #aaa;
+      font-size: 1.4rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      padding: 2px 10px;
+      border: 1px solid #444;
+      border-radius: 999px;
+      color: #ccc;
+      font-size: 1.2rem;
+    }
+    .card-link {
+      color: #afa58d;
+      letter-spacing: 1px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .card:hover .card-link { color: #fff; }
+
+    .footer {
+      padding: 24px;
+      border-top: 1px solid #2a2a2a;
+      color: #777;
+      text-align: center;
+      font-size: 1.3rem;
+    }
+    .footer a { color: #afa58d; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover, .card:focus-visible { transform: none; }
+    }
+  </style>
 </head>
 <body>
   <header class="header">
-    <p class="site-title-sub">Web designer's portfolio</p>
-    <h1 class="site-title">HI, MY NAME IS...</h1>
-    <p class="site-description">Check out some of my works.</p>
-    <div class="buttons">
-      <a class="button" href="#about">LEARN MORE</a>
-      <a class="button button-showy" href="#contact">SEND MESSAGE</a>
-    </div>
+    <p class="header-sub">HTML5 + CSS3 Layout Design</p>
+    <h1 class="header-title">Web Page Layout Examples</h1>
+    <p class="header-desc">書中三種網頁版面設計範例：標準版面、格狀版面與單頁式版面。點選卡片即可瀏覽各範例。</p>
   </header>
-  <section class="about" id="about">
-    <h2 class="heading">ABOUT ME</h2>
-      <p class="about-text">
-        Hello, first time meeting. I am currently working as a designer. <br>
-        After I graduated from a professional design school, I worked in a production company and now I take on projects on my own.
-      </p>
-  <p class="about-text">
-    This website is a sample website made for this book, mainly displaying the portfolio of virtual designers. <br>
-    I hope readers can learn the relevant knowledge of writing HTML and CSS code through the process of making this sample website from scratch.
-  </p>
-  </section>
-  <section class="works">
-    <h2 class="heading">WORKS</h2>
-    <div class="works-wrapper">
-      <div class="work-box tree">
-        <img class="work-image" src="images/tree.jpg" alt="案例製作 1">
-        <div class="work-description">
-          <div class="work-description-inner">
-            <p class="work-text">
-              開始製作第一個案例。<br>
-          開始簡單的說明。<br>
-          使用的工具：XXX, XXX, XXX<br>
-              <a href="#" class="button button-ghost">READ MORE</a>
-            </p>
-          </div>
-        </div>
+
+  <main class="examples">
+    <a class="card" href="WebPage_Ex1/">
+      <img class="card-thumb" src="WebPage_Ex1/images/hot-topic.jpg" alt="標準版面範例預覽">
+      <div class="card-body">
+        <span class="card-num">EXAMPLE 01</span>
+        <h2 class="card-title">標準版面 Standard Layout</h2>
+        <p class="card-text">頁首、導覽列、主內容與側欄的經典兩欄式部落格版面，包含新聞列表、文章卡片、排行榜與搜尋框。</p>
+        <ul class="tags">
+          <li>float</li>
+          <li>clearfix</li>
+          <li>固定寬度</li>
+        </ul>
+        <span class="card-link">VIEW EXAMPLE →</span>
       </div>
-      <div class="work-box building">
-        <img class="work-image" src="images/building.jpg" alt="案例製作 2">
-        <div class="work-description">
-          <div class="work-description-inner">
-            <p class="work-text">
-          開始製作第二個案例。<br>
-          開始簡單的說明。<br>
-          使用的工具：XXX, XXX, XXX<br>
-              <a href="#" class="button button-ghost">READ MORE</a>
-            </p>
-          </div>
-        </div>
+    </a>
+
+    <a class="card" href="WebPage_Ex2/">
+      <img class="card-thumb" src="WebPage_Ex2/images/image_L_1.jpg" alt="格狀版面範例預覽">
+      <div class="card-body">
+        <span class="card-num">EXAMPLE 02</span>
+        <h2 class="card-title">格狀版面 Grid Layout</h2>
+        <p class="card-text">大中小三種尺寸的卡片交錯排列，以 Masonry 打造瀑布流效果，適合圖片為主的料理主題網站。</p>
+        <ul class="tags">
+          <li>Masonry.js</li>
+          <li>卡片設計</li>
+          <li>瀑布流</li>
+        </ul>
+        <span class="card-link">VIEW EXAMPLE →</span>
       </div>
-      <div class="work-box lake">
-        <img class="work-image" src="images/lake.jpg" alt="案例製作 3">
-        <div class="work-description">
-          <div class="work-description-inner">
-            <p class="work-text">
-          開始製作第三個案例。<br>
-          開始簡單的說明。<br>
-          使用的工具：XXX, XXX, XXX<br>
-              <a href="#" class="button button-ghost">READ MORE</a>
-            </p>
-          </div>
-        </div>
+    </a>
+
+    <a class="card" href="WebPage_Ex3/">
+      <img class="card-thumb" src="WebPage_Ex3/images/lake.jpg" alt="單頁式版面範例預覽">
+      <div class="card-body">
+        <span class="card-num">EXAMPLE 03</span>
+        <h2 class="card-title">單頁式版面 Single Page Layout</h2>
+        <p class="card-text">設計師作品集風格的單頁網站，依序呈現自我介紹、作品、技能與聯絡表單，並支援手機版顯示。</p>
+        <ul class="tags">
+          <li>display: table</li>
+          <li>RWD</li>
+          <li>媒體查詢</li>
+        </ul>
+        <span class="card-link">VIEW EXAMPLE →</span>
       </div>
-    </div>
-  </section>
-  <section class="skills">
-    <h2 class="heading">MY SKILLS</h2>
-    <div class="skills-wrapper">
-      <div class="skill-box">
-        <i class="skill-icon fa fa-lightbulb-o"></i>
-        <div class="skill-title">IDEA</div>
-        <p class="skill-text">
-          我喜歡思考事情。<br>
-          我喜歡嘗試和思考新事物，<br>
-          也有管理方面的經驗。
-        </p>
-      </div>
-      <div class="skill-box">
-        <i class="skill-icon fa fa-paint-brush"></i>
-        <div class="skill-title">DESIGN</div>
-        <p class="skill-text">
-          我不只會設計美麗的外觀，<br>
-         也會考慮到容易使用、容易傳達資訊等方面。<br>
-          設計時都會先思考這些事情。
-        </p>
-      </div>
-      <div class="skill-box">
-        <i class="skill-icon fa fa-code"></i>
-        <div class="skill-title">CODING</div>
-        <p class="skill-text">
-          我會寫 HTML/CSS 程式碼，<br>
-          給予元素正確的標籤，<br>
-          並考慮未來修改的彈性與強度。
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="contact" id="contact">
-    <h2 class="heading">CONTACT</h2>
-    <form class="contact-form">
-      <input type="text" name="name" placeholder="NAME">
-      <textarea name="message" placeholder="MESSAGE"></textarea>
-      <input type="submit" value="SEND">
-    </form>
-  </section>
+    </a>
+  </main>
+
   <footer class="footer">
-      © sample site
+    © samc1224 · <a href="https://github.com/samc1224/samc1224.github.io">Source on GitHub</a>
   </footer>
-  <script src="lib/placeholders.min.js"></script>
 </body>
 </html>

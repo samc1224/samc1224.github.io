@@ -2,7 +2,7 @@
 
 [Home page](https://samc1224.github.io) : URL - https://samc1224.github.io
 
-The most fashionable HTML5+CSS3 web page layout design: Part 3 - Single Page Layout
+The most fashionable HTML5+CSS3 web page layout design: navigation page for the three layout examples below
 
 ---
 
